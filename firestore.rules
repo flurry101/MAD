@@ -1,0 +1,139 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function verifiedUser() {
+      return signedIn() && request.auth.token.email_verified == true;
+    }
+
+    function hasListingFields(data) {
+      return data.keys().hasAll([
+          'title', 'description', 'category', 'condition', 'listingType',
+          'price', 'photoPath', 'ownerUid', 'sellerName', 'available',
+          'visibility', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'title', 'description', 'category', 'condition', 'listingType',
+          'price', 'photoPath', 'ownerUid', 'sellerName', 'available',
+          'visibility', 'createdAt', 'updatedAt'
+        ]);
+    }
+
+    function validListing(data, listingId) {
+      return hasListingFields(data) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 100 &&
+        data.description is string && data.description.size() >= 1 && data.description.size() <= 1200 &&
+        data.category is string && data.category in [
+          'Books', 'Electronics', 'Clothing', 'Furniture', 'Stationery',
+          'Sports', 'Accessories', 'Others'
+        ] &&
+        data.condition is string && data.condition in ['Like new', 'Good', 'Fair', 'Used'] &&
+        data.listingType is string && data.listingType in ['RESALE', 'DONATION'] &&
+        data.price is int && data.price >= 0 && data.price <= 10000000 &&
+        ((data.listingType == 'RESALE' && data.price > 0) ||
+         (data.listingType == 'DONATION' && data.price == 0)) &&
+        data.photoPath is string &&
+        (data.photoPath == '' ||
+         data.photoPath == 'listings/' + data.ownerUid + '/' + listingId + '/cover') &&
+        data.ownerUid is string && data.ownerUid.size() > 0 && data.ownerUid.size() <= 128 &&
+        data.sellerName is string && data.sellerName.size() >= 1 && data.sellerName.size() <= 80 &&
+        data.available is bool &&
+        data.visibility is string && data.visibility == 'PUBLIC' &&
+        data.createdAt is timestamp && data.updatedAt is timestamp;
+    }
+
+    function validContact(data, listingId) {
+      return data.keys().hasAll(['listingId', 'ownerUid', 'email']) &&
+        data.keys().hasOnly(['listingId', 'ownerUid', 'email']) &&
+        data.listingId is string && data.listingId == listingId &&
+        data.ownerUid is string && data.ownerUid.size() > 0 && data.ownerUid.size() <= 128 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 254 &&
+        data.email.matches('^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}$');
+    }
+
+    function validRequest(data) {
+      return data.keys().hasAll(['listingId', 'buyerUid', 'ownerUid', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['listingId', 'buyerUid', 'ownerUid', 'status', 'createdAt']) &&
+        data.listingId is string && data.listingId.size() > 0 && data.listingId.size() <= 128 &&
+        data.buyerUid is string && data.buyerUid.size() > 0 && data.buyerUid.size() <= 128 &&
+        data.ownerUid is string && data.ownerUid.size() > 0 && data.ownerUid.size() <= 128 &&
+        data.status is string && data.status in ['PENDING', 'ACCEPTED', 'REJECTED'] &&
+        data.createdAt is timestamp;
+    }
+
+    match /listings/{listingId} {
+      // Public marketplace documents contain no private contact details.
+      allow get: if resource.data.visibility == 'PUBLIC' ||
+        (verifiedUser() && resource.data.ownerUid == request.auth.uid);
+      allow list: if (resource.data.visibility == 'PUBLIC' ||
+        (verifiedUser() && resource.data.ownerUid == request.auth.uid)) &&
+        request.query.limit != null && request.query.limit <= 50;
+
+      allow create: if verifiedUser() &&
+        validListing(request.resource.data, listingId) &&
+        request.resource.data.ownerUid == request.auth.uid &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time;
+
+      allow update: if verifiedUser() &&
+        resource.data.ownerUid == request.auth.uid &&
+        validListing(request.resource.data, listingId) &&
+        request.resource.data.ownerUid == resource.data.ownerUid &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.updatedAt == request.time;
+
+      allow delete: if verifiedUser() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    match /listingContacts/{listingId} {
+      // Authenticated buyers can request a contact after opening a public listing; enumeration is denied.
+      allow get: if verifiedUser() &&
+        exists(/databases/$(database)/documents/listings/$(listingId)) &&
+        get(/databases/$(database)/documents/listings/$(listingId)).data.visibility == 'PUBLIC';
+      allow list: if false;
+      allow create: if verifiedUser() &&
+        validContact(request.resource.data, listingId) &&
+        request.resource.data.ownerUid == request.auth.uid &&
+        existsAfter(/databases/$(database)/documents/listings/$(listingId)) &&
+        getAfter(/databases/$(database)/documents/listings/$(listingId)).data.ownerUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /donationRequests/{requestId} {
+      allow get, list: if verifiedUser() &&
+        (resource.data.buyerUid == request.auth.uid || resource.data.ownerUid == request.auth.uid);
+
+      allow create: if verifiedUser() &&
+        requestId == request.resource.data.listingId + '_' + request.auth.uid &&
+        validRequest(request.resource.data) &&
+        request.resource.data.buyerUid == request.auth.uid &&
+        request.resource.data.ownerUid != request.auth.uid &&
+        request.resource.data.status == 'PENDING' &&
+        request.resource.data.createdAt == request.time &&
+        exists(/databases/$(database)/documents/listings/$(request.resource.data.listingId)) &&
+        get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.listingType == 'DONATION' &&
+        get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.available == true &&
+        get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.ownerUid == request.resource.data.ownerUid;
+
+      allow update: if verifiedUser() &&
+        resource.data.ownerUid == request.auth.uid &&
+        validRequest(request.resource.data) &&
+        request.resource.data.listingId == resource.data.listingId &&
+        request.resource.data.buyerUid == resource.data.buyerUid &&
+        request.resource.data.ownerUid == resource.data.ownerUid &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        resource.data.status == 'PENDING' &&
+        request.resource.data.status in ['ACCEPTED', 'REJECTED'];
+
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

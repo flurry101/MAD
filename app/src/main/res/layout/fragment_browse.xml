@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#F5F3EC">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="18dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="32dp"
+                android:layout_height="wrap_content"
+                android:text="◈"
+                android:textColor="#315844"
+                android:textSize="22sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="CampusChowk"
+                android:textColor="#26342B"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/profileShortcut"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_button_forest"
+                android:gravity="center"
+                android:text="Profile"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:letterSpacing="0.1"
+            android:text="CAMPUS EXCHANGE"
+            android:textColor="#315844"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Discover your
+next find."
+            android:textColor="#26342B"
+            android:textSize="36sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Useful things, passed forward by people on your campus."
+            android:textColor="#51483D"
+            android:textSize="15sp" />
+
+        <EditText
+            android:id="@+id/searchListings"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_search_field"
+            android:hint="⌕  Search the chowk"
+            android:inputType="text"
+            android:paddingStart="15dp"
+            android:paddingEnd="15dp"
+            android:singleLine="true"
+            android:textColor="#26342B"
+            android:textColorHint="#62584B"
+            android:textSize="15sp" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="12dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/typeFilters"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/filterAll"
+                    style="@style/FilterChip.Selected"
+                    android:text="All Items" />
+
+                <TextView
+                    android:id="@+id/filterSale"
+                    style="@style/FilterChip"
+                    android:text="For Sale" />
+
+                <TextView
+                    android:id="@+id/filterFree"
+                    style="@style/FilterChip"
+                    android:text="Free / Donate" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/categoryFilters"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView android:id="@+id/categoryAll" style="@style/CategoryChip.Selected" android:text="All" />
+                <TextView android:id="@+id/categoryBooks" style="@style/CategoryChip" android:text="Books" />
+                <TextView android:id="@+id/categoryElectronics" style="@style/CategoryChip" android:text="Electronics" />
+                <TextView android:id="@+id/categoryClothing" style="@style/CategoryChip" android:text="Clothing" />
+                <TextView android:id="@+id/categoryFurniture" style="@style/CategoryChip" android:text="Furniture" />
+                <TextView android:id="@+id/categoryStationery" style="@style/CategoryChip" android:text="Stationery" />
+                <TextView android:id="@+id/categorySports" style="@style/CategoryChip" android:text="Sports" />
+                <TextView android:id="@+id/categoryAccessories" style="@style/CategoryChip" android:text="Accessories" />
+                <TextView android:id="@+id/categoryOthers" style="@style/CategoryChip" android:text="Others" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <TextView
+            android:id="@+id/resultCount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Campus finds"
+            android:textColor="#26342B"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/listingResults"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical" />
+
+        <TextView
+            android:id="@+id/emptyState"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="36dp"
+            android:text="The chowk is quiet. New campus finds will appear here."
+            android:textColor="#51483D"
+            android:textSize="15sp"
+            android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

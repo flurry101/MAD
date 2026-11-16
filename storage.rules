@@ -1,0 +1,23 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Listing photos are public; upload changes require an email-verified owner.
+    match /listings/{ownerUid}/{listingId}/cover {
+      allow read: if true;
+      allow create, update: if request.auth != null &&
+        request.auth.token.email_verified == true &&
+        request.auth.uid == ownerUid &&
+        request.resource.size > 0 &&
+        request.resource.size <= 6 * 1024 * 1024 &&
+        request.resource.contentType.matches('image/(jpeg|png|webp)');
+      allow delete: if request.auth != null &&
+        request.auth.token.email_verified == true &&
+        request.auth.uid == ownerUid;
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

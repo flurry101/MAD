@@ -1,0 +1,52 @@
+[versions]
+agp = "9.5.1"
+junit = "4.13.2"
+junitVersion = "1.3.0"
+espressoCore = "3.7.0"
+uiautomator = "2.4.1"
+testRunner = "1.7.0"
+testRules = "1.7.0"
+lifecycle = "2.11.0"
+archCore = "2.2.0"
+hilt = "2.60.1"
+
+appcompat = "1.6.1"
+material = "1.10.0"
+activityKtx = "1.13.0"
+constraintlayout = "2.1.4"
+firebaseBom = "35.1.0"
+googleServices = "4.5.0"
+credentials = "1.6.0"
+googleId = "1.2.1"
+
+[libraries]
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+extJunit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
+espressoCore = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+uiAutomator = { group = "androidx.test.uiautomator", name = "uiautomator", version.ref = "uiautomator" }
+testRunner = { group = "androidx.test", name = "runner", version.ref = "testRunner" }
+testRules = { group = "androidx.test", name = "rules", version.ref = "testRules" }
+lifecycleViewmodel = { group = "androidx.lifecycle", name = "lifecycle-viewmodel", version.ref = "lifecycle" }
+lifecycleLivedata = { group = "androidx.lifecycle", name = "lifecycle-livedata", version.ref = "lifecycle" }
+archCoreTesting = { group = "androidx.arch.core", name = "core-testing", version.ref = "archCore" }
+hiltRuntime = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
+hiltAndroidTesting = { group = "com.google.dagger", name = "hilt-android-testing", version.ref = "hilt" }
+hiltCompiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
+appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+activityKtx = { group = "androidx.activity", name = "activity-ktx", version.ref = "activityKtx" }
+constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
+firebaseBom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
+firebaseAuth = { group = "com.google.firebase", name = "firebase-auth" }
+firebaseFirestore = { group = "com.google.firebase", name = "firebase-firestore" }
+firebaseStorage = { group = "com.google.firebase", name = "firebase-storage" }
+firebaseAppCheckPlayIntegrity = { group = "com.google.firebase", name = "firebase-appcheck-playintegrity" }
+firebaseAppCheckDebug = { group = "com.google.firebase", name = "firebase-appcheck-debug" }
+androidxCredentials = { group = "androidx.credentials", name = "credentials", version.ref = "credentials" }
+credentialsPlayServicesAuth = { group = "androidx.credentials", name = "credentials-play-services-auth", version.ref = "credentials" }
+googleId = { group = "com.google.android.libraries.identity.googleid", name = "googleid", version.ref = "googleId" }
+
+[plugins]
+androidApplication = { id = "com.android.application", version.ref = "agp" }
+googleServices = { id = "com.google.gms.google-services", version.ref = "googleServices" }
+hiltPlugin = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }

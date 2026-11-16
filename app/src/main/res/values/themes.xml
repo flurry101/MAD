@@ -1,0 +1,16 @@
+<resources>
+    <style name="Base.Theme.Campuschowk" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#315844</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#647865</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorTertiary">#A9845A</item>
+        <item name="colorSurface">#FFFEFA</item>
+        <item name="colorOnSurface">#26342B</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#F5F3EC</item>
+        <item name="android:navigationBarColor">#F5F3EC</item>
+    </style>
+    <style name="Theme.Campuschowk" parent="Base.Theme.Campuschowk" />
+</resources>

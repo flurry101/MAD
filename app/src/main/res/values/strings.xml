@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">CampusChowk</string>
+    <string name="no_photo_added">No photo added</string>
+    <string name="no_photo_attached">No photo attached</string>
+    <string name="photo_loading">Loading photo…</string>
+    <string name="photo_unavailable">Photo unavailable</string>
+</resources>
