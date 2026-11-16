@@ -69,15 +69,6 @@ Tests cover listing form validation, feed filtering/error/empty states and subsc
 
 Google Credential Manager needs a real Google account and correctly registered OAuth/signing configuration, so Google account chooser completion is a manual smoke test. On a test device with Google Play services, check Google sign-in, sign-out, and provider configuration. Do not log or share ID/access tokens.
 
-## App behavior and data
-
-- Signup validates passphrases at 15–128 characters in the client and sends email verification. Verified users can publish; Google tokens go directly to Firebase Authentication’s SDK.
-- Firebase SDK owns session/token caching; app code does not store raw tokens. Android backup is disabled.
-- Firestore rules default deny, validate exact document fields/types/size limits, check verified identity and owner UID, and keep donation requests private. Feed reads are limited to 50 and its listener is removed with the ViewModel.
-- Firestore SDK cache supports offline cached reads. There is no custom WorkManager upload queue or conflict-resolution service.
-- Listing photos are optional. Missing/unavailable photos display text; there are no placeholder listing images. Upload rules restrict owner path, verified accounts, image MIME metadata, and size to 6 MiB.
-- Seller email is kept out of public listing documents, but any verified account that knows a public listing ID can read its contact document. See the security audit findings in the project task notes; a contact request/relay workflow is the stronger long-term privacy boundary.
-
 ## Source map
 
 - `app/src/main/res/layout`: XML screens and listing item layouts
