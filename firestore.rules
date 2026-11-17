@@ -42,7 +42,8 @@ service cloud.firestore {
         data.ownerUid is string && data.ownerUid.size() > 0 && data.ownerUid.size() <= 128 &&
         data.sellerName is string && data.sellerName.size() >= 1 && data.sellerName.size() <= 80 &&
         data.available is bool &&
-        data.visibility is string && data.visibility == 'PUBLIC' &&
+        data.visibility is string && data.visibility in ['PUBLIC', 'REMOVED'] &&
+        data.available == (data.visibility == 'PUBLIC') &&
         data.createdAt is timestamp && data.updatedAt is timestamp;
     }
 

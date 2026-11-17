@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
+import android.widget.PopupMenu;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -16,6 +17,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.campuschowk.data.ListingPhotoStorage;
 import dagger.hilt.android.AndroidEntryPoint;
 import javax.inject.Inject;
+import java.util.Locale;
 
 @AndroidEntryPoint
 public class BrowseFragment extends Fragment {
@@ -36,6 +38,10 @@ public class BrowseFragment extends Fragment {
         empty = view.findViewById(R.id.emptyState);
         viewModel = new ViewModelProvider(this).get(ListingFeedViewModel.class);
         viewModel.state().observe(getViewLifecycleOwner(), this::renderState);
+
+        TextView sortListings = view.findViewById(R.id.sortListings);
+        updateSortLabel(sortListings);
+        sortListings.setOnClickListener(v -> showSortMenu(sortListings));
 
         view.findViewById(R.id.profileShortcut).setOnClickListener(v -> ((MainActivity) requireActivity()).showProfile());
         view.findViewById(R.id.filterAll).setOnClickListener(v -> setTypeFilter("All Items"));
@@ -61,6 +67,23 @@ public class BrowseFragment extends Fragment {
             @Override public void afterTextChanged(Editable s) {}
         });
         updateFilterStyles();
+    }
+
+    private void showSortMenu(TextView anchor) {
+        PopupMenu menu = new PopupMenu(requireContext(), anchor);
+        menu.getMenu().add("Newest");
+        menu.getMenu().add("Price ↑");
+        menu.getMenu().add("Price ↓");
+        menu.setOnMenuItemClickListener(item -> {
+            viewModel.setSort(String.valueOf(item.getTitle()));
+            updateSortLabel(anchor);
+            return true;
+        });
+        menu.show();
+    }
+
+    private void updateSortLabel(TextView anchor) {
+        anchor.setText(viewModel.sortLabel().toUpperCase(Locale.ROOT) + "  ⌄");
     }
 
     private void setTypeFilter(String value) {

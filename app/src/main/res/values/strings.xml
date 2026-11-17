@@ -7,4 +7,6 @@
     <string name="no_photo_attached">No photo attached</string>
     <string name="photo_loading">Loading photo…</string>
     <string name="photo_unavailable">Photo unavailable</string>
+    <string name="listing_safety_note">Meet in a safe, public place on campus and verify the item before paying.</string>
+    <string name="sort_newest">NEWEST  ⌄</string>
 </resources>

@@ -21,6 +21,7 @@ public final class ListingFeedViewModel extends ViewModel {
     private String query = "";
     private String type = "All Items";
     private String category = "All";
+    private String sort = "Newest";
 
     @Inject
     public ListingFeedViewModel(ListingRepository repository) {
@@ -54,6 +55,15 @@ public final class ListingFeedViewModel extends ViewModel {
         publishFiltered();
     }
 
+    public void setSort(String value) {
+        if ("Newest".equals(value) || "Price ↑".equals(value) || "Price ↓".equals(value)) {
+            sort = value;
+            publishFiltered();
+        }
+    }
+
+    public String sortLabel() { return sort; }
+
     public boolean isTypeSelected(int index) {
         String[] values = {"All Items", "For Sale", "Free / Donate"};
         return index >= 0 && index < values.length && values[index].equals(type);
@@ -77,6 +87,11 @@ public final class ListingFeedViewModel extends ViewModel {
                 filtered.add(item);
                 if (filtered.size() == MAX_RESULTS) break;
             }
+        }
+        if ("Price ↑".equals(sort)) {
+            filtered.sort((left, right) -> Integer.compare(left.price, right.price));
+        } else if ("Price ↓".equals(sort)) {
+            filtered.sort((left, right) -> Integer.compare(right.price, left.price));
         }
         state.setValue(ListingFeedState.content(filtered));
     }

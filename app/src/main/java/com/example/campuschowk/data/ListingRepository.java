@@ -8,6 +8,10 @@ import java.util.List;
 public interface ListingRepository {
     Subscription observePublicListings(Callback<List<Listing>> callback);
 
+    Subscription observeMyListings(String ownerUid, Callback<List<Listing>> callback);
+
+    void markListingPassedOn(String listingId, String ownerUid, Callback<Void> callback);
+
     void createListing(FirebaseUser user, String title, String description, String category,
                        String condition, String type, int price, Uri photo, Callback<String> callback);
 

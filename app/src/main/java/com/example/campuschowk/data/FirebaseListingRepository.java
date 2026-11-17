@@ -52,6 +52,41 @@ public final class FirebaseListingRepository implements ListingRepository {
     }
 
     @Override
+    public Subscription observeMyListings(String ownerUid, Callback<List<Listing>> callback) {
+        ListenerRegistration registration = db.collection("listings")
+                .whereEqualTo("ownerUid", ownerUid)
+                .orderBy("createdAt", Query.Direction.DESCENDING)
+                .limit(MAX_FEED_RESULTS)
+                .addSnapshotListener((snapshot, error) -> {
+                    if (error != null) {
+                        callback.onFailure(error);
+                        return;
+                    }
+                    List<Listing> rows = new ArrayList<>();
+                    if (snapshot != null) {
+                        for (DocumentSnapshot doc : snapshot.getDocuments()) {
+                            Listing row = fromDocument(doc);
+                            if (row != null) rows.add(row);
+                        }
+                    }
+                    callback.onSuccess(rows);
+                });
+        return registration::remove;
+    }
+
+    @Override
+    public void markListingPassedOn(String listingId, String ownerUid, Callback<Void> callback) {
+        Map<String, Object> updates = new HashMap<>();
+        updates.put("available", false);
+        updates.put("visibility", "REMOVED");
+        updates.put("updatedAt", FieldValue.serverTimestamp());
+        db.collection("listings").document(listingId)
+                .update(updates)
+                .addOnSuccessListener(ignored -> callback.onSuccess(null))
+                .addOnFailureListener(callback::onFailure);
+    }
+
+    @Override
     public void createListing(FirebaseUser user, String title, String description, String category,
                               String condition, String type, int price, Uri photo,
                               Callback<String> callback) {
@@ -72,14 +107,23 @@ public final class FirebaseListingRepository implements ListingRepository {
             saveListing(user, id, photoPath, title, description, category, condition, type, price, callback);
             return;
         }
-        photos.upload(photoPath, photo, new ListingPhotoStorage.Callback<Void>() {
-            @Override public void onSuccess(Void ignored) {
-                saveListing(user, id, photoPath, title, description, category, condition, type, price, callback);
-            }
-            @Override public void onFailure(Exception error) {
-                callback.onFailure(new IllegalStateException("Photo upload failed. Please try again.", error));
-            }
-        });
+        user.getIdToken(true)
+                .addOnSuccessListener(ignored -> photos.upload(photoPath, photo,
+                        new ListingPhotoStorage.Callback<Void>() {
+                            @Override public void onSuccess(Void ignored) {
+                                saveListing(user, id, photoPath, title, description, category,
+                                        condition, type, price, callback);
+                            }
+
+                            @Override public void onFailure(Exception error) {
+                                String detail = error.getLocalizedMessage();
+                                callback.onFailure(new IllegalStateException(
+                                        detail == null || detail.trim().isEmpty()
+                                                ? "Photo upload failed. Please try again."
+                                                : "Photo upload failed: " + detail, error));
+                            }
+                        }))
+                .addOnFailureListener(callback::onFailure);
     }
 
     private void saveListing(FirebaseUser user, String id, String photoPath, String title, String description,

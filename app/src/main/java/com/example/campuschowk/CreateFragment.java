@@ -25,8 +25,8 @@ public class CreateFragment extends Fragment {
     private TextView photoButton;
     @Inject FirebaseAuthRepository auth;
     @Inject FirebaseListingRepository listings;
-    private final ActivityResultLauncher<String> photoPicker = registerForActivityResult(
-            new ActivityResultContracts.GetContent(), uri -> {
+    private final ActivityResultLauncher<androidx.activity.result.PickVisualMediaRequest> photoPicker = registerForActivityResult(
+            new ActivityResultContracts.PickVisualMedia(), uri -> {
                 if (uri != null) {
                     selectedPhoto = uri;
                     if (photoButton != null) photoButton.setText("Photo Selected.");
@@ -63,7 +63,10 @@ public class CreateFragment extends Fragment {
                 .show());
 
         photoButton = view.findViewById(R.id.addPhoto);
-        photoButton.setOnClickListener(v -> photoPicker.launch("image/*"));
+        photoButton.setOnClickListener(v -> photoPicker.launch(
+                new androidx.activity.result.PickVisualMediaRequest.Builder()
+                        .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                        .build()));
 
         view.findViewById(R.id.publishListing).setOnClickListener(v -> publish(view, category));
     }

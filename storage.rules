@@ -10,7 +10,7 @@ service firebase.storage {
         request.auth.uid == ownerUid &&
         request.resource.size > 0 &&
         request.resource.size <= 6 * 1024 * 1024 &&
-        request.resource.contentType.matches('image/(jpeg|png|webp)');
+        request.resource.contentType.matches('image/(jpeg|png|webp|heic|heif|avif)');
       allow delete: if request.auth != null &&
         request.auth.token.email_verified == true &&
         request.auth.uid == ownerUid;
