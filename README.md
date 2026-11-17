@@ -1,79 +1,89 @@
-# CampusChowk Android
+## CampusChowk Android
 
-CampusChowk is a Java Android app for campus resale and donations. The frontend uses XML layouts, fragments, and a lifecycle-aware feed ViewModel. Firebase Authentication handles email/password and Google sign-in; the named Firestore database `campuschowk` stores listings and requests; Firebase Storage stores optional listing photos.
+[![Platform](https://img.shields.io/badge/Platform-Android-green.svg)](https://developer.android.com)
+[![API](https://img.shields.io/badge/API-24%2B-brightgreen.svg)](https://android-arsenal.com/api?level=24)
+[![Language](https://img.shields.io/badge/Language-Java-orange.svg)](https://www.java.com)
+[![Firebase](https://img.shields.io/badge/Backend-Firebase-amber.svg)](https://firebase.google.com)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-blue.svg)](CONTRIBUTING.md)
 
-## Requirements
+CampusChowk is a marketplace application for college campuses. It allows students to buy, sell, or donate items such as textbooks, electronics, furniture, and stationery within their campus community.
 
-- Android Studio with Android SDK Platform 37 and Build Tools
-- JDK 11 compatible with the project Gradle setup
-- Android emulator or device (API 24+)
-- Node.js/npm and Firebase CLI for backend rules and emulators
-- Access to Firebase project `campuschowk-android-20261111`
+The frontend is built using Java, Android Views, XML layouts. The backend uses Firebase Authentication (Email/Password and Google Sign-In), Cloud Firestore, for public listings and donation requests, and Firebase Storage for item photos.
 
-## Firebase setup
+---
 
-1. Enable Email/Password and Google providers in Firebase Console > Authentication.
-2. Register Android package `com.example.campuschowk`; download `google-services.json` into `app/`.
-3. Add the debug and release signing SHA-1/SHA-256 fingerprints to the Firebase Android app, then download the updated config.
-4. Confirm the named Firestore database `campuschowk` in `asia-south1` and Firebase Storage are provisioned. This project is on the Blaze plan; storage use can incur charges.
-5. Copy `app/.env.example` to `app/.env` and set the Firebase project ID, Firestore database ID, and Storage bucket to match `google-services.json`.
+## Features
 
-Never commit `app/google-services.json`, `app/.env`, signing keys, service account files, or user credentials. Firebase Android client configuration is not a server secret. Authorization must stay in Firebase Security Rules; never put service account keys or private credentials in the APK.
+- **Browse & Search Listings**: Browse campus listings with real-time updates, keyword search, category filtering (Books, Electronics, Clothing, Furniture, Stationery, Sports, Accessories, Others), type filtering (For Sale vs. Free / Donate), and sorting by price or recency.
+- **Listing Creation**: Publish items with a title, description, category, condition rating (Like new, Good, Fair, Used), price, and an optional cover photo.
+- **Contact & Donation Requests**: For resale items, buyers can open their email client to contact the seller directly. For donation items, verified users can submit a request directly to the item owner.
+- **Profile & Listing Management**: View your account details, manage your active listings, or mark items as passed on when no longer available.
+- **Authentication**: Supports Email/Password registration/sign-in and Google Sign-In via Google Credential Manager.
+- **Security Enforced at Backend**: Firebase Security Rules ensure only verified email accounts can publish listings, request items, or upload photos.
 
-Install/sign into Firebase CLI:
+---
 
-```powershell
-npx -y firebase-tools@latest login
+## Tech Stack & Architecture
+
+- **Language & UI**: Java, Android Views, XML Layouts, Material Design components
+- **Architecture**: Model-View-ViewModel (MVVM) with Android Architecture Components (Lifecycle, ViewModel, LiveData)
+- **Dependency Injection**: Hilt / Dagger
+- **Backend Services**:
+  - **Firebase Authentication**: Email/Password and Google Sign-In
+  - **Cloud Firestore**: Real-time document database with named instance `<dbname>`
+  - **Firebase Storage**: Cloud storage bucket for listing photos
+- **Testing**: JUnit 4 unit tests, Espresso UI tests, and local Firebase Emulators
+
+---
+
+## Requirements for Running the App
+
+To install and run CampusChowk on an Android device or emulator, the following runtime environment is required:
+
+- **Android OS**: Android 7.0 (Nougat, API Level 24) or higher.
+- **Google Play Services**: Required on the device/emulator to enable Google Sign-In (via Credential Manager).
+- **Network Connection**: An active internet connection (Wi-Fi or cellular) for authenticating with Firebase, loading listings, and uploading photos.
+- **Permissions**:
+  - `INTERNET` and `ACCESS_NETWORK_STATE`: Required for network requests and connectivity monitoring.
+  - Photo picker access: Used when attaching photos to listings.
+
+> [!NOTE]
+> For building the app from source, configuring your own Firebase backend, or setting up the developer toolchain, see the complete guide in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
+## Running the App
+
+### Option 1: Install a Pre-built Debug APK
+If you have access to a built APK:
+```bash
+adb install -r app-debug.apk
 ```
 
-Deploy backend rules/indexes only after reviewing the changes:
+### Option 2: Run via Android Studio
+If you have already cloned the repository and configured the development environment:
+1. Open the project root in Android Studio.
+2. Connect an Android device or start an emulator (API 24+ with Google Play).
+3. Select the `app` run configuration and click **Run** (`Shift + F10`).
 
-```powershell
-firebase deploy --only "firestore,storage" --project campuschowk-android-20261111
-```
+---
 
-## Build and run
+## Contributing & Development Setup
 
-Open the repository root in Android Studio, allow Gradle sync, select the `app` configuration, and launch an emulator/device.
+Contributions are welcome from the community, whether you want to improve features, fix bugs, enhance UI/UX, or add tests, help is appreciated.
 
-PowerShell:
+For full developer instructions, including:
+- **Development environment prerequisites** (Android SDK 37, JDK 11, Node.js, Firebase CLI)
+- **Firebase configuration** (`google-services.json`, `.env`, SHA keys, named Firestore setup)
+- **Building from source** using Gradle (`gradlew` / `gradlew.bat`)
+- **Running tests** (Unit tests, Firebase Emulators, connected Espresso tests)
+- **Source Map & Project Structure**
+- **Contribution workflow** and Pull Request guidelines
 
-```powershell
-.\gradlew.bat :app:assembleDebug
-.\gradlew.bat :app:installDebug
-```
+👉 **Please read [Contributing Guide (CONTRIBUTING.md)](CONTRIBUTING.md)**.
 
-## Tests
+---
 
-Run JVM unit tests:
+## License
 
-```powershell
-.\gradlew.bat :app:testDebugUnitTest
-```
-
-Start the local Auth, Firestore, and Storage emulators in a separate terminal. Keep the comma-separated `--only` value quoted in PowerShell:
-
-```powershell
-firebase emulators:start --only "auth,firestore,storage" --project campuschowk-android-20261111
-```
-
-Then run connected tests on an Android emulator:
-
-```powershell
-.\gradlew.bat :app:connectedDebugAndroidTest -PuseFirebaseEmulators=true
-```
-
-The test build routes the app to emulators at `10.0.2.2`: Auth `9198`, Firestore `8180`, Storage `9299`. The debug network security config permits cleartext only to that emulator host. The emulator switch defaults off; release builds never select the emulators.
-
-Tests cover listing form validation, feed filtering/error/empty states and subscription cancellation, email account creation/sign-in and token retrieval, Firestore rule denial for unverified listing writes, unauthenticated Storage write denial, cached offline feed reads, and splash/browse/profile/sign-up UI flows. Local emulator tests do not use production Firebase data.
-
-Google Credential Manager needs a real Google account and correctly registered OAuth/signing configuration, so Google account chooser completion is a manual smoke test. On a test device with Google Play services, check Google sign-in, sign-out, and provider configuration. Do not log or share ID/access tokens.
-
-## Source map
-
-- `app/src/main/res/layout`: XML screens and listing item layouts
-- `app/src/main/java/com/example/campuschowk`: activity, fragments, feed state/ViewModel, validator, image loader
-- `app/src/main/java/com/example/campuschowk/data`: Firebase Auth, listing and photo repositories, Hilt bindings
-- `app/src/test`: JVM unit tests
-- `app/src/androidTest`: emulator-backed SDK and Espresso tests
-- `firestore.rules`, `firestore.indexes.json`, `storage.rules`: backend authorization and query indexes
+This project is licensed under the terms of the open-source license applicable to this repository. See the [LICENSE](LICENSE) file for details.
