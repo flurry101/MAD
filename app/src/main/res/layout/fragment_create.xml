@@ -64,10 +64,11 @@
             android:layout_width="match_parent"
             android:layout_height="100dp"
             android:layout_marginTop="14dp"
-            android:background="@drawable/bg_listing_card"
+            android:background="@drawable/bg_button_forest"
+            android:backgroundTint="@null"
             android:text="＋  Add item photos"
             android:textAllCaps="false"
-            android:textColor="#315844"
+            android:textColor="#FFFFFF"
             android:textSize="15sp" />
 
         <EditText
@@ -127,6 +128,7 @@
             android:layout_height="54dp"
             android:layout_marginTop="18dp"
             android:background="@drawable/bg_button_forest"
+            android:backgroundTint="@null"
             android:text="Preview listing"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"

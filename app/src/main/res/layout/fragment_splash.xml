@@ -34,7 +34,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
-            android:fontFamily="serif"
             android:gravity="center"
             android:text="CampusChowk"
             android:textColor="#4B2F1B"
@@ -76,7 +75,6 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
             android:gravity="center"
-            android:text="Good things find their next home."
             android:textColor="#514335"
             android:textSize="15sp" />
 
@@ -99,7 +97,7 @@
             android:layout_height="54dp"
             android:layout_marginTop="8dp"
             android:background="@drawable/bg_button_forest"
-            android:fontFamily="sans"
+            android:backgroundTint="@null"
             android:text="Enter CampusChowk  →"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"

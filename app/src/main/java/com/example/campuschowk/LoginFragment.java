@@ -83,7 +83,7 @@ public class LoginFragment extends Fragment {
         switchMode.setOnClickListener(v -> {
             creatingAccount = !creatingAccount;
             action.setText(creatingAccount ? "Create account" : "Sign in");
-            password.setHint(creatingAccount ? "Passphrase" : "Password");
+            password.setHint(creatingAccount ? "Password" : "Password");
             switchMode.setText(creatingAccount ? "Already have an account? Sign in" : "New here? Create account");
             reset.setVisibility(creatingAccount ? View.GONE : View.VISIBLE);
             verify.setVisibility(View.GONE);

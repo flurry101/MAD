@@ -28,7 +28,11 @@
     </style>
     <style name="CategoryChip.Selected" parent="CategoryChip">
         <item name="android:background">@drawable/bg_category_chip_selected</item>
-        <item name="android:textColor">#315844</item>
+        <item name="android:textColor">@color/forest_green</item>
         <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Widget.Campuschowk.Button" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/forest_green</item>
+        <item name="android:backgroundTint">@color/forest_green</item>
     </style>
 </resources>

@@ -29,7 +29,7 @@ public class CreateFragment extends Fragment {
             new ActivityResultContracts.GetContent(), uri -> {
                 if (uri != null) {
                     selectedPhoto = uri;
-                    if (photoButton != null) photoButton.setText("Photo selected  ✓");
+                    if (photoButton != null) photoButton.setText("Photo Selected.");
                 }
             });
 

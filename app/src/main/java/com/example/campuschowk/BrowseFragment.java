@@ -129,7 +129,7 @@ public class BrowseFragment extends Fragment {
             TextView chip = root.findViewById(categoryIds[i]);
             boolean selected = viewModel != null && viewModel.isCategorySelected(categories[i]);
             chip.setBackgroundResource(selected ? R.drawable.bg_category_chip_selected : R.drawable.bg_category_chip);
-            chip.setTextColor(selected ? 0xFF53361F : 0xFF4F483F);
+            chip.setTextColor(selected ? 0xFFFFFFFF : 0xFF4F483F);
         }
     }
 
