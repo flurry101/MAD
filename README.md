@@ -4,7 +4,6 @@
 [![API](https://img.shields.io/badge/API-24%2B-brightgreen.svg)](https://android-arsenal.com/api?level=24)
 [![Language](https://img.shields.io/badge/Language-Java-orange.svg)](https://www.java.com)
 [![Firebase](https://img.shields.io/badge/Backend-Firebase-amber.svg)](https://firebase.google.com)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-blue.svg)](CONTRIBUTING.md)
 
 CampusChowk is a marketplace application for college campuses. It allows students to buy, sell, or donate items such as textbooks, electronics, furniture, and stationery within their campus community.
 
@@ -80,7 +79,7 @@ For full developer instructions, including:
 - **Source Map & Project Structure**
 - **Contribution workflow** and Pull Request guidelines
 
-👉 **Please read [Contributing Guide (CONTRIBUTING.md)](CONTRIBUTING.md)**.
+👉 **Please read [Contributing Guide](CONTRIBUTING.md)**.
 
 ---
 
