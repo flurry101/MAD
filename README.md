@@ -1,17 +1,12 @@
-## CampusChowk Android
+## CampusChowk 
 
 [![Platform](https://img.shields.io/badge/Platform-Android-green.svg)](https://developer.android.com)
-[![API](https://img.shields.io/badge/API-24%2B-brightgreen.svg)](https://android-arsenal.com/api?level=24)
-[![Language](https://img.shields.io/badge/Language-Java-orange.svg)](https://www.java.com)
-[![Firebase](https://img.shields.io/badge/Backend-Firebase-amber.svg)](https://firebase.google.com)
 
-CampusChowk is a marketplace application for college campuses. It allows students to buy, sell, or donate items such as textbooks, electronics, furniture, and stationery within their campus community.
-
-The frontend is built using Java, Android Views, XML layouts. The backend uses Firebase Authentication (Email/Password and Google Sign-In), Cloud Firestore, for public listings and donation requests, and Firebase Storage for item photos.
+CampusChowk is an android application for college campuses, which allows students to buy, sell, or donate items such as textbooks, electronics, and stationery within their campus community.
 
 ---
 
-## Features
+### Features
 
 - **Browse & Search Listings**: Browse campus listings with real-time updates, keyword search, category filtering (Books, Electronics, Clothing, Furniture, Stationery, Sports, Accessories, Others), type filtering (For Sale vs. Free / Donate), and sorting by price or recency.
 - **Listing Creation**: Publish items with a title, description, category, condition rating (Like new, Good, Fair, Used), price, and an optional cover photo.
@@ -22,7 +17,7 @@ The frontend is built using Java, Android Views, XML layouts. The backend uses F
 
 ---
 
-## Tech Stack & Architecture
+### Tech Stack & Architecture
 
 - **Language & UI**: Java, Android Views, XML Layouts, Material Design components
 - **Architecture**: Model-View-ViewModel (MVVM) with Android Architecture Components (Lifecycle, ViewModel, LiveData)
@@ -35,7 +30,7 @@ The frontend is built using Java, Android Views, XML layouts. The backend uses F
 
 ---
 
-## Requirements for Running the App
+### Requirements for Running the App
 
 To install and run CampusChowk on an Android device or emulator, the following runtime environment is required:
 
@@ -51,7 +46,7 @@ To install and run CampusChowk on an Android device or emulator, the following r
 
 ---
 
-## Running the App
+### Running the App
 
 ### Option 1: Install a Pre-built Debug APK
 If you have access to a built APK:
@@ -67,7 +62,7 @@ If you have already cloned the repository and configured the development environ
 
 ---
 
-## Contributing & Development Setup
+### Contributing & Development Setup
 
 Contributions are welcome from the community, whether you want to improve features, fix bugs, enhance UI/UX, or add tests, help is appreciated.
 
@@ -83,6 +78,6 @@ For full developer instructions, including:
 
 ---
 
-## License
+### License
 
 This project is licensed under the terms of the open-source license applicable to this repository. See the [LICENSE](LICENSE) file for details.
